@@ -13,7 +13,7 @@ Distributed cinema reservation system built with **Python** and **Apache Cassand
 # 1. Start Cassandra cluster (3 nodes)
 docker-compose up -d
 
-# 2. Wait ~60s for nodes to fully join, then apply schema
+# 2. Apply schema
 docker exec -i cassandra-node1 cqlsh < schema.cql
 
 # 3. Seed the database with movies and screenings
@@ -22,7 +22,7 @@ python seed.py
 # 4a. Run the console app
 python app.py
 
-# 4b. Run the GUI app (recommended for pairs)
+# 4b. Run the GUI app 
 python gui.py
 
 # 5. Run stress tests
