@@ -22,7 +22,7 @@ try:
 except Exception as e:
     tk.Tk().withdraw(); messagebox.showerror("Error", f"Cannot connect.\n{e}"); raise SystemExit(1)
 
-# ── widget helpers ────────────────────────────────────────────────────────────
+#widget helpers 
 def W(parent, w=900, h=500, title=""):
     t = tk.Toplevel(parent); t.title(title); t.geometry(f"{w}x{h}")
     t.configure(bg=BG); t.resizable(False, False); t.grab_set(); t.lift(); t.focus_force()
@@ -97,7 +97,7 @@ def do_cancel(res, email):
 
 def res_line(r): return f"  {r.movie_title:<36}  Seat {r.seat_number:<3}   {fmt(r.show_time)}"
 
-# ── Make ──────────────────────────────────────────────────────────────────────
+#  Make 
 class MakeWin:
     def __init__(self, p):
         self.w = W(p, 900, 500, "Make reservation")
@@ -163,7 +163,7 @@ class MakeWin:
             self.w.destroy()
         except Exception as e: messagebox.showerror("Error", str(e), parent=self.w)
 
-# ── Update ────────────────────────────────────────────────────────────────────
+#  Update 
 class UpdateWin:
     def __init__(self, p):
         self.w = W(p, 900, 500, "Update reservation")
@@ -232,7 +232,7 @@ class UpdateWin:
             messagebox.showinfo("Done", f"Seat changed to {new}.", parent=self.w); self.w.destroy()
         except Exception as e: messagebox.showerror("Error", str(e), parent=self.w)
 
-# ── See ───────────────────────────────────────────────────────────────────────
+#  See 
 class SeeWin:
     def __init__(self, p):
         self.w = W(p, 900, 500, "My reservations")
@@ -263,7 +263,7 @@ class SeeWin:
                 self.lb.insert("end", f"  {mark}  {r.movie_title:<36}  {r.hall:<6}  Seat {r.seat_number:<3}   {fmt(r.show_time)}")
         except Exception as e: messagebox.showerror("Error", str(e), parent=self.w)
 
-# ── Cancel one ────────────────────────────────────────────────────────────────
+#  Cancel one 
 class CancelOneWin:
     def __init__(self, p):
         self.w = W(p, 900, 500, "Cancel reservation")
@@ -300,7 +300,7 @@ class CancelOneWin:
             messagebox.showinfo("Done", "Reservation cancelled.", parent=self.w); self.w.destroy()
         except Exception as e: messagebox.showerror("Error", str(e), parent=self.w)
 
-# ── Cancel many ───────────────────────────────────────────────────────────────
+#  Cancel many 
 class CancelManyWin:
     def __init__(self, p):
         self.w = W(p, 900, 500, "Cancel multiple")
@@ -347,7 +347,7 @@ class CancelManyWin:
         if not self.reservations: messagebox.showwarning("", "Nothing to cancel.", parent=self.w); return
         self._do(self.reservations)
 
-# ── Main ──────────────────────────────────────────────────────────────────────
+#  Main 
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
