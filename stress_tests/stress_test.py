@@ -15,7 +15,6 @@ def get_session():
     session = cluster.connect(KEYSPACE)
     return cluster, session
 
-# FIX: query screenings_by_id which has 'hall' column; removed 'screenings' table
 def get_screening_and_seats(session):
     screenings = list(session.execute(
         "SELECT screening_id, movie_title, hall, show_time FROM screenings_by_id"))
@@ -34,8 +33,6 @@ def reset_seats(session, sid, seats):
             (sid, seat))
     print(f"Reset {len(seats)} seats to free.")
 
-# FIX: added reserved_at and updated_at to reservations INSERT;
-#      added reserved_at and hall to reservations_by_customer INSERT
 def try_reserve(session, sid, scr, seat, name, results):
     try:
         applied = session.execute(
@@ -100,7 +97,6 @@ def stress_test_2():
     results = []
     lock = threading.Lock()
 
-    # FIX: now inserts into reservations and reservations_by_customer properly
     def client_task(name):
         c2, s2 = get_session()
         for _ in range(5):
@@ -144,8 +140,6 @@ def stress_test_3():
 
     reset_seats(session, sid, seats)
 
-    # FIX: split seats so both parties work on overlapping halves —
-    # guarantees both get seats even with fast LWT resolution
     mid = len(seats) // 2
     overlap = max(5, len(seats) // 10)
     seats_a = seats[:mid + overlap]
